@@ -9,7 +9,8 @@ const path = require('path');
 const fs = require('fs');
 
 const appName = 'ClaudeWidget';
-const electronPath = path.join(__dirname, 'node_modules', '.bin', 'electron.cmd');
+// electron.exe é um executável GUI — não abre janela CMD, ao contrário de electron.cmd
+const electronPath = path.join(__dirname, 'node_modules', 'electron', 'dist', 'electron.exe');
 const mainPath = path.join(__dirname, '.');
 
 if (process.platform !== 'win32') {

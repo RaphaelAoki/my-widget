@@ -23,13 +23,17 @@ widget/
 │   ├── index.html       ← estrutura HTML do widget
 │   ├── renderer.js      ← lógica da interface (botões, resultado, drag)
 │   ├── styles.css       ← visual (tema escuro, fonte IBM Plex)
-│   └── tray-icon.png    ← ícone do system tray
+│   ├── tray-icon.png    ← ícone do system tray (16×16)
+│   └── icon.ico         ← ícone do executável (256×256, gerado do PNG)
 ├── scripts/
 │   ├── hello_world.py
 │   ├── data_hora.py
 │   ├── info_sistema.py  ← requer: pip install psutil
 │   ├── buscar_editais.py← requer: pip install requests beautifulsoup4
-│   └── sites.json       ← lista de universidades para scraping
+│   └── sites.json       ← 25 universidades para scraping (config-driven)
+├── dist/                ← gerado por npm run build (ignorado pelo git)
+│   └── Widget-win32-x64/
+│       └── Widget.exe
 ├── tasks.json           ← define os botões do widget (EDITAR AQUI)
 ├── autostart.js         ← configura autostart Windows Registry
 ├── autostart-remove.js  ← remove autostart
@@ -85,10 +89,11 @@ npm start         # inicia o widget
 - [x] Carregamento dinâmico de botões via `tasks.json`
 - [x] Execução de scripts Python com exibição de resultado
 - [x] Botão copiar resultado para clipboard
-- [x] Autostart Windows configurável
+- [x] Autostart Windows sem janela CMD — aponta para `electron.exe` diretamente
 - [x] Scripts: hello_world, data_hora, info_sistema
 - [x] Script: buscar_editais (scraper genérico — 25 universidades, config-driven via sites.json)
 - [x] Streaming de stdout em tempo real (linhas aparecem conforme o script imprime)
+- [x] Build executável Windows (`npm run build` → `dist/Widget-win32-x64/Widget.exe`)
 
 ---
 
@@ -140,6 +145,14 @@ requests            # buscar_editais.py
 beautifulsoup4      # buscar_editais.py
 ```
 
+## Dependências Node.js (devDependencies)
+
+```
+electron            # runtime do app
+electron-builder    # gerador de instalador (requer Developer Mode no Windows)
+@electron/packager  # gerador de portátil (sem restrições)
+```
+
 ---
 
 ## Comandos úteis
@@ -148,16 +161,29 @@ beautifulsoup4      # buscar_editais.py
 # Rodar widget em modo dev
 npm start
 
+# Gerar executável portátil (dist/Widget-win32-x64/Widget.exe)
+npm run build
+
+# Gerar instalador .exe (requer Developer Mode ativado no Windows)
+npm run build-installer
+
 # Testar script isolado
 python scripts/buscar_editais.py
 python scripts/info_sistema.py
 
-# Configurar autostart
+# Configurar autostart (sem janela CMD)
 node autostart.js
 
 # Remover autostart
 node autostart-remove.js
 ```
+
+## Notas de build
+
+- `npm run build` usa `@electron/packager` — gera pasta com `Widget.exe`, sem requisitos especiais
+- `npm run build-installer` usa `electron-builder` — gera `.exe` instalador, mas requer **Developer Mode** ativado no Windows (Configurações → Sistema → Para Desenvolvedores)
+- O ícone `app/icon.ico` é gerado do `app/tray-icon.png` (16×16 upscalado para 256×256) — substituir por um ICO nativo para melhor qualidade
+- `dist/` é ignorado pelo git — rodar `npm run build` sempre que precisar do executável atualizado
 
 ---
 

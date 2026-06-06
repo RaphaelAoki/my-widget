@@ -2,12 +2,44 @@
   "name": "claude-widget",
   "version": "1.0.0",
   "description": "Widget de automações com scripts Python",
+  "author": "Raphael",
   "main": "app/main.js",
   "scripts": {
     "start": "electron .",
-    "dev": "electron . --dev"
+    "dev": "electron . --dev",
+    "build": "electron-packager . Widget --platform=win32 --arch=x64 --out=dist --overwrite --no-asar --icon=app/icon.ico --ignore=node_modules --ignore=dist --ignore=.git --ignore=.claude --ignore=logs --ignore=scripts/universidades_sp_v2.json",
+    "build-installer": "electron-builder --win portable"
   },
-  "dependencies": {
-    "electron": "^28.0.0"
+  "devDependencies": {
+    "@electron/packager": "^20.0.1",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.widget.claude",
+    "productName": "Widget",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "app/**",
+      "scripts/**",
+      "tasks.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "app/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Widget-portable.exe"
+    }
   }
 }

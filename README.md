@@ -4,84 +4,66 @@ Widget flutuante para Windows que executa scripts Python via botões.
 
 ---
 
-## Pré-requisitos
+## Uso rápido (executável)
 
-Antes de começar, instale:
+Se você já tem o `Widget.exe` em mãos (pasta `dist/Widget-win32-x64/`):
 
-1. **Node.js** (versão 18 ou superior)
-   - Baixe em: https://nodejs.org
-   - Escolha a versão LTS
-   - Durante a instalação, mantenha todas as opções padrão
+1. Instale o **Python 3.9+** com "Add Python to PATH" marcado
+2. Instale as dependências Python:
+   ```
+   pip install psutil requests beautifulsoup4
+   ```
+3. Execute `Widget.exe` diretamente — sem precisar de Node.js
 
-2. **Python** (versão 3.9 ou superior)
-   - Baixe em: https://python.org/downloads
-   - **IMPORTANTE:** Na tela de instalação, marque **"Add Python to PATH"**
-
----
-
-## Instalação
-
-### Passo 1 — Extrair o projeto
-
-Extraia o arquivo `.zip` em uma pasta permanente.  
-Exemplo: `C:\Users\SeuNome\widget\`
-
-> ⚠️ Não coloque em uma pasta temporária — o widget vai rodar daqui.
+> Para gerar o `.exe` a partir do código-fonte, veja a seção **Build** abaixo.
 
 ---
 
-### Passo 2 — Abrir o terminal na pasta
+## Instalação para desenvolvimento
 
-1. Abra a pasta do projeto no Explorer
-2. Clique na barra de endereço do Explorer
-3. Digite `cmd` e pressione Enter
-4. Um terminal abrirá já na pasta correta
+### Pré-requisitos
 
----
+1. **Node.js** (versão 18 ou superior) — [nodejs.org](https://nodejs.org)
+2. **Python** (versão 3.9 ou superior) — [python.org/downloads](https://python.org/downloads)
+   - **IMPORTANTE:** marcar **"Add Python to PATH"** na instalação
 
-### Passo 3 — Instalar dependências do Node.js
+### Passos
 
-No terminal, execute:
-
-```
+```bash
+# 1. Instalar dependências Node.js
 npm install
-```
 
-Aguarde o download do Electron (pode demorar 1-2 minutos).
+# 2. Instalar dependências Python
+pip install psutil requests beautifulsoup4
 
----
-
-### Passo 4 — Instalar dependências Python (para script de info do sistema)
-
-```
-pip install psutil
-```
-
----
-
-### Passo 5 — Rodar o widget
-
-```
+# 3. Rodar o widget
 npm start
 ```
 
-O widget deve aparecer no canto inferior direito da tela.
+---
+
+## Autostart com Windows (sem janela CMD)
+
+```bash
+# Ativar
+node autostart.js
+
+# Remover
+node autostart-remove.js
+```
 
 ---
 
-### Passo 6 — Configurar autostart (opcional)
+## Build — gerar Widget.exe
 
-Para o widget iniciar automaticamente com o Windows:
-
-```
-node autostart.js
+```bash
+npm run build
 ```
 
-Para remover o autostart:
+Gera `dist/Widget-win32-x64/Widget.exe`. Não requer instalação — basta copiar a pasta.
 
-```
-node autostart-remove.js
-```
+> Para gerar um **instalador** `.exe` com botão "Avançar/Instalar":
+> ative o **Developer Mode** no Windows (Configurações → Sistema → Para Desenvolvedores) e rode `npm run build-installer`.
 
 ---
 
@@ -89,16 +71,16 @@ node autostart-remove.js
 
 ### 1. Crie o script Python
 
-Crie um arquivo `.py` na pasta `scripts/`.  
-Exemplo: `scripts/meu_script.py`
+Crie um arquivo `.py` na pasta `scripts/`:
 
 ```python
+import sys
+sys.stdout.reconfigure(encoding='utf-8')
+
 print("Meu script funcionando!")
 ```
 
 ### 2. Adicione ao tasks.json
-
-Abra o arquivo `tasks.json` e adicione uma entrada:
 
 ```json
 {
@@ -136,35 +118,41 @@ widget/
 │   ├── preload.js       ← bridge de segurança
 │   ├── index.html       ← interface visual
 │   ├── renderer.js      ← lógica da interface
-│   └── styles.css       ← aparência
+│   ├── styles.css       ← aparência
+│   ├── tray-icon.png    ← ícone do system tray
+│   └── icon.ico         ← ícone do executável
 ├── scripts/
 │   ├── hello_world.py
 │   ├── data_hora.py
-│   └── info_sistema.py
+│   ├── info_sistema.py  ← requer psutil
+│   ├── buscar_editais.py← requer requests, beautifulsoup4
+│   └── sites.json       ← 25 universidades configuradas
+├── dist/                ← gerado por npm run build
+│   └── Widget-win32-x64/
+│       └── Widget.exe
 ├── tasks.json           ← definição dos botões
 ├── autostart.js         ← configura autostart Windows
 ├── autostart-remove.js  ← remove autostart
-├── package.json
-└── README.md
+└── package.json
 ```
 
 ---
 
 ## Problemas comuns
 
-**"Python não encontrado"**  
-→ Reinstale o Python marcando "Add Python to PATH"  
+**"Python não encontrado"**
+→ Reinstale o Python marcando "Add Python to PATH"
 → Reinicie o terminal após a instalação
 
-**"npm não é reconhecido"**  
+**"npm não é reconhecido"**
 → Reinstale o Node.js e reinicie o terminal
 
-**O widget não aparece**  
-→ Verifique se o terminal não está mostrando erros  
+**O widget não aparece**
+→ Verifique se o terminal não está mostrando erros
 → Tente `npm start` novamente
 
-**Script retorna erro**  
-→ Teste o script diretamente no terminal: `python scripts/nome.py`  
+**Script retorna erro**
+→ Teste o script diretamente: `python scripts/nome.py`
 → Veja a mensagem de erro exibida no painel do widget
 
 ---
@@ -173,4 +161,3 @@ widget/
 
 - **Fase 2:** Scripts de Gmail (contar emails, listar não lidos)
 - **Fase 3:** Scripts de Notion (tarefas do dia, adicionar tarefa)
-- **Fase 4:** Histórico de execuções, system tray, scripts com argumentos

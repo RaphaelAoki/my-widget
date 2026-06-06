@@ -6,3 +6,5 @@ dist/
 out/
 .claude/
 scripts/universidades_sp_v2.json
+{app,scripts}/
+package-lock.json
