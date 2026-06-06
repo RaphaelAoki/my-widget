@@ -1,0 +1,419 @@
+[
+  {
+    "nome": "USP – Universidade de São Paulo",
+    "site_oficial": "https://usp.br",
+    "url_noticias": "https://jornal.usp.br/todas-as-noticias/",
+    "tipo_paginacao": "/page/{pagina}/",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "confirmado",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "article",
+      "seletor_titulo": "h2.entry-title a",
+      "seletor_link": "h2.entry-title a",
+      "seletor_data": "time.entry-date",
+      "dominio_base": "https://jornal.usp.br"
+    }
+  },
+  {
+    "nome": "UNICAMP – Universidade Estadual de Campinas",
+    "site_oficial": "https://www.unicamp.br",
+    "url_noticias": "https://www.unicamp.br/noticias/",
+    "tipo_paginacao": "page/{pagina}/",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "confirmado",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "article",
+      "seletor_titulo": "h2.entry-title a",
+      "seletor_link": "h2.entry-title a",
+      "seletor_data": "time.entry-date",
+      "dominio_base": "https://www.unicamp.br"
+    }
+  },
+  {
+    "nome": "UNESP – Universidade Estadual Paulista",
+    "site_oficial": "https://www.unesp.br",
+    "url_noticias": "https://www2.unesp.br/portal#!/",
+    "tipo_paginacao": null,
+    "incremento": null,
+    "max_paginas": 1,
+    "status": "confirmado_plugin",
+    "tipo_scraper": "js_spa",
+    "html": {
+      "dominio_base": "https://www2.unesp.br"
+    }
+  },
+  {
+    "nome": "UNESP – Vestibular",
+    "site_oficial": "https://vestibular.unesp.br",
+    "url_noticias": "https://vestibular.unesp.br/portal#!/noticias",
+    "tipo_paginacao": null,
+    "incremento": null,
+    "max_paginas": 1,
+    "status": "confirmado_plugin",
+    "tipo_scraper": "js_spa",
+    "html": {
+      "dominio_base": "https://vestibular.unesp.br"
+    }
+  },
+  {
+    "nome": "UNIFESP – Universidade Federal de São Paulo",
+    "site_oficial": "https://www.unifesp.br",
+    "url_noticias": "https://portal.unifesp.br/todas-noticias",
+    "tipo_paginacao": "?start={pagina}",
+    "incremento": 10,
+    "max_paginas": 3,
+    "status": "confirmado",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": ".news-item, .item-noticia, li.item",
+      "seletor_titulo": "a.contentitem-readmore, h3 a, h2 a",
+      "seletor_link": "a.contentitem-readmore, h3 a",
+      "seletor_data": ".create, .published, time",
+      "dominio_base": "https://portal.unifesp.br"
+    }
+  },
+  {
+    "nome": "UFSCar – Universidade Federal de São Carlos",
+    "site_oficial": "https://www.ufscar.br",
+    "url_noticias": "https://www.ufscar.br/noticias/",
+    "tipo_paginacao": "?pagina={pagina}",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "confirmado",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": ".noticia, .item-list li, article, .item",
+      "seletor_titulo": "h2 a, h3 a, .titulo a",
+      "seletor_link": "a",
+      "seletor_data": ".data, .field-date, time, .publicado",
+      "dominio_base": "https://www.ufscar.br"
+    }
+  },
+  {
+    "nome": "UFABC – Universidade Federal do ABC",
+    "site_oficial": "https://www.ufabc.edu.br",
+    "url_noticias": "https://www.ufabc.edu.br/noticias",
+    "tipo_paginacao": "?start={pagina}",
+    "incremento": 10,
+    "max_paginas": 3,
+    "status": "confirmado",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": ".item-page, .blog-item, article",
+      "seletor_titulo": "h2 a, .article-header a",
+      "seletor_link": "h2 a",
+      "seletor_data": ".article-info time, dd.published, time",
+      "dominio_base": "https://www.ufabc.edu.br"
+    }
+  },
+  {
+    "nome": "FAMEMA – Faculdade de Medicina de Marília",
+    "site_oficial": "https://www.famema.br",
+    "url_noticias": "https://www.famema.br/famema/noticias/",
+    "tipo_paginacao": "?page={pagina}",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "requer_revisao_manual",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "article, .noticia, .post",
+      "seletor_titulo": "h2 a, h3 a",
+      "seletor_link": "a",
+      "seletor_data": "time, .data",
+      "dominio_base": "https://www.famema.br"
+    }
+  },
+  {
+    "nome": "FAMERP – Faculdade de Medicina de São José do Rio Preto",
+    "site_oficial": "https://www.famerp.br",
+    "url_noticias": "https://www.famerp.br/index.php/noticias",
+    "tipo_paginacao": "?start={pagina}",
+    "incremento": 10,
+    "max_paginas": 3,
+    "status": "requer_revisao_manual",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": ".items-row, .item, article",
+      "seletor_titulo": "h2 a, .page-header a",
+      "seletor_link": "h2 a",
+      "seletor_data": "time, .create",
+      "dominio_base": "https://www.famerp.br"
+    }
+  },
+  {
+    "nome": "FATEC – Centro Paula Souza (todas as FATECs)",
+    "site_oficial": "https://www.fatec.sp.gov.br",
+    "url_noticias": "https://www.cps.sp.gov.br/noticias/",
+    "tipo_paginacao": "page/{pagina}/",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "confirmado",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "article, .post",
+      "seletor_titulo": "h2.entry-title a",
+      "seletor_link": "h2.entry-title a",
+      "seletor_data": "time.entry-date",
+      "dominio_base": "https://www.cps.sp.gov.br"
+    }
+  },
+  {
+    "nome": "UNIVESP – Universidade Virtual do Estado de SP",
+    "site_oficial": "https://univesp.br",
+    "url_noticias": "https://univesp.br/noticias",
+    "tipo_paginacao": "?page={pagina}",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "confirmado",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "article, .post-item",
+      "seletor_titulo": "h2 a, h3 a",
+      "seletor_link": "a",
+      "seletor_data": "time, .posted-on",
+      "dominio_base": "https://univesp.br"
+    }
+  },
+  {
+    "nome": "USCS – Universidade Municipal de São Caetano do Sul",
+    "site_oficial": "https://www.uscs.edu.br",
+    "url_noticias": "https://uscs.edu.br/noticias-uscs/",
+    "tipo_paginacao": "{pagina}/",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "confirmado_plugin",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": ".post.e-loop-item",
+      "seletor_titulo": ".elementor-heading-title",
+      "seletor_link": "a",
+      "seletor_data": null,
+      "dominio_base": "https://uscs.edu.br"
+    }
+  },
+  {
+    "nome": "IFSP – Instituto Federal de São Paulo",
+    "site_oficial": "https://ifsp.edu.br",
+    "url_noticias": "https://ifsp.edu.br/noticias",
+    "tipo_paginacao": "?start={pagina}",
+    "incremento": 10,
+    "max_paginas": 3,
+    "status": "confirmado",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": ".item, .blog-item, li.item",
+      "seletor_titulo": "h2 a, .article-header a",
+      "seletor_link": "h2 a",
+      "seletor_data": "time, dd.published",
+      "dominio_base": "https://ifsp.edu.br"
+    }
+  },
+  {
+    "nome": "UFPR – Universidade Federal do Paraná",
+    "site_oficial": "https://www.ufpr.br",
+    "url_noticias": "https://www.ufpr.br/portalufpr/noticias/",
+    "tipo_paginacao": "page/{pagina}/",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "confirmado",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "article",
+      "seletor_titulo": "h2.entry-title a, h3 a",
+      "seletor_link": "h2.entry-title a",
+      "seletor_data": "time.entry-date",
+      "dominio_base": "https://www.ufpr.br"
+    }
+  },
+  {
+    "nome": "UFSM – Universidade Federal de Santa Maria",
+    "site_oficial": "https://www.ufsm.br",
+    "url_noticias": "https://www.ufsm.br/noticias/",
+    "tipo_paginacao": "page/{pagina}/",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "confirmado",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "article",
+      "seletor_titulo": "h2.entry-title a",
+      "seletor_link": "h2.entry-title a",
+      "seletor_data": "time.entry-date",
+      "dominio_base": "https://www.ufsm.br"
+    }
+  },
+  {
+    "nome": "UFMG – Universidade Federal de Minas Gerais",
+    "site_oficial": "https://www.ufmg.br",
+    "url_noticias": "https://www.ufmg.br/comunicacao/noticias/",
+    "tipo_paginacao": null,
+    "incremento": null,
+    "max_paginas": 1,
+    "status": "confirmado_plugin",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "main a:has(h4)",
+      "seletor_titulo": "h4",
+      "seletor_link": null,
+      "seletor_data": "time",
+      "dominio_base": "https://www.ufmg.br"
+    }
+  },
+  {
+    "nome": "PUC-SP – Pontifícia Universidade Católica de São Paulo",
+    "site_oficial": "https://www.pucsp.br",
+    "url_noticias": "https://www.pucsp.br/noticias",
+    "tipo_paginacao": "?page={pagina}",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "requer_revisao_manual",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "article, .noticia-item, .post",
+      "seletor_titulo": "h2 a, h3 a",
+      "seletor_link": "a",
+      "seletor_data": "time, .data",
+      "dominio_base": "https://www.pucsp.br"
+    }
+  },
+  {
+    "nome": "PUC-Campinas – Pontifícia Universidade Católica de Campinas",
+    "site_oficial": "https://www.puc-campinas.edu.br",
+    "url_noticias": "https://www.puc-campinas.edu.br/noticias/",
+    "tipo_paginacao": "page/{pagina}/",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "requer_revisao_manual",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "article, .post",
+      "seletor_titulo": "h2.entry-title a",
+      "seletor_link": "h2.entry-title a",
+      "seletor_data": "time.entry-date",
+      "dominio_base": "https://www.puc-campinas.edu.br"
+    }
+  },
+  {
+    "nome": "Mackenzie – Universidade Presbiteriana Mackenzie",
+    "site_oficial": "https://www.mackenzie.br",
+    "url_noticias": "https://www.mackenzie.br/noticias",
+    "tipo_paginacao": "?page={pagina}",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "requer_revisao_manual",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "article, .noticia",
+      "seletor_titulo": "h2 a, h3 a",
+      "seletor_link": "a",
+      "seletor_data": "time, .data",
+      "dominio_base": "https://www.mackenzie.br"
+    }
+  },
+  {
+    "nome": "FGV-SP – Fundação Getúlio Vargas São Paulo",
+    "site_oficial": "https://portal.fgv.br",
+    "url_noticias": "https://portal.fgv.br/noticias",
+    "tipo_paginacao": "?page={pagina}",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "requer_revisao_manual",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "article, .noticia, .card",
+      "seletor_titulo": "h2 a, h3 a, .card-title",
+      "seletor_link": "a",
+      "seletor_data": "time, .date",
+      "dominio_base": "https://portal.fgv.br"
+    }
+  },
+  {
+    "nome": "Insper – Instituto de Ensino e Pesquisa",
+    "site_oficial": "https://www.insper.edu.br",
+    "url_noticias": "https://www.insper.edu.br/noticias/",
+    "tipo_paginacao": "page/{pagina}/",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "requer_revisao_manual",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "article, .post",
+      "seletor_titulo": "h2 a",
+      "seletor_link": "a",
+      "seletor_data": "time",
+      "dominio_base": "https://www.insper.edu.br"
+    }
+  },
+  {
+    "nome": "UNIP – Universidade Paulista",
+    "site_oficial": "https://unip.br",
+    "url_noticias": "https://unip.br/imprensa/",
+    "tipo_paginacao": "?page={pagina}",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "requer_revisao_manual",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "article, .post, .noticia",
+      "seletor_titulo": "h2 a, h3 a",
+      "seletor_link": "a",
+      "seletor_data": "time, .data",
+      "dominio_base": "https://unip.br"
+    }
+  },
+  {
+    "nome": "UNIFEI – Universidade Federal de Itajubá",
+    "site_oficial": "https://unifei.edu.br",
+    "url_noticias": "https://unifei.edu.br/noticias/",
+    "tipo_paginacao": "page/{pagina}/",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "confirmado",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "article",
+      "seletor_titulo": "h2.entry-title a",
+      "seletor_link": "h2.entry-title a",
+      "seletor_data": "time.entry-date",
+      "dominio_base": "https://unifei.edu.br"
+    }
+  },
+  {
+    "nome": "UFTM – Universidade Federal do Triângulo Mineiro",
+    "site_oficial": "https://www.uftm.edu.br",
+    "url_noticias": "https://www.uftm.edu.br/noticias",
+    "tipo_paginacao": null,
+    "incremento": null,
+    "max_paginas": 1,
+    "status": "confirmado_plugin",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": ".tileItem",
+      "seletor_titulo": "h2 a",
+      "seletor_link": "h2 a",
+      "seletor_data": "p",
+      "dominio_base": "https://www.uftm.edu.br"
+    }
+  },
+  {
+    "nome": "UNIFACCAMP – Centro Universitário Campo Limpo Paulista",
+    "site_oficial": "https://www.faccamp.br",
+    "url_noticias": "https://www.faccamp.br/noticias",
+    "tipo_paginacao": "?page={pagina}",
+    "incremento": 1,
+    "max_paginas": 3,
+    "status": "requer_revisao_manual",
+    "tipo_scraper": "generic",
+    "html": {
+      "seletor_item": "article, .post, .noticia",
+      "seletor_titulo": "h2 a, h3 a",
+      "seletor_link": "a",
+      "seletor_data": "time, .data",
+      "dominio_base": "https://www.faccamp.br"
+    }
+  }
+]

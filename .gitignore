@@ -1,0 +1,8 @@
+node_modules/
+logs/
+*.log
+.env
+dist/
+out/
+.claude/
+scripts/universidades_sp_v2.json

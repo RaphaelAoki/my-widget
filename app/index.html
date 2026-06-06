@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widget</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="widget">
+
+    <!-- Header / drag area -->
+    <div id="header" class="drag-area">
+      <div id="header-left">
+        <span id="logo">⚡</span>
+        <span id="title">TASKS</span>
+      </div>
+      <div id="header-controls">
+        <button id="btn-minimize" onclick="window.api.minimizeApp()" title="Minimizar">─</button>
+        <button id="btn-close" onclick="window.api.closeApp()" title="Fechar">✕</button>
+      </div>
+    </div>
+
+    <!-- Lista de botões -->
+    <div id="task-list">
+      <div id="loading">carregando tarefas...</div>
+    </div>
+
+    <!-- Painel de resultado -->
+    <div id="result-panel" class="hidden">
+      <div id="result-header">
+        <span id="result-label">resultado</span>
+        <div id="result-actions">
+          <button id="btn-copy" onclick="copyResult()" title="Copiar">⎘</button>
+          <button id="btn-close-result" onclick="closeResult()">✕</button>
+        </div>
+      </div>
+      <div id="result-prompt" class="hidden">
+        <label id="prompt-label"></label>
+        <div id="prompt-input-row">
+          <input type="text" id="prompt-input" autocomplete="off" spellcheck="false" />
+          <button id="btn-run-prompt">▶</button>
+        </div>
+      </div>
+      <div id="result-content"></div>
+    </div>
+
+    <!-- Footer -->
+    <div id="footer">
+      <span id="status-dot"></span>
+      <span id="status-text">pronto</span>
+    </div>
+
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

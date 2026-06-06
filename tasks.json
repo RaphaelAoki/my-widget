@@ -1,0 +1,23 @@
+[
+  {
+    "label": "Hello World",
+    "icon": "👋",
+    "script": "scripts/hello_world.py"
+  },
+  {
+    "label": "Data e Hora Atual",
+    "icon": "🕐",
+    "script": "scripts/data_hora.py"
+  },
+  {
+    "label": "Info do Sistema",
+    "icon": "💻",
+    "script": "scripts/info_sistema.py"
+  },
+  {
+    "label": "Buscar Editais (2ª Grad / Transfer.)",
+    "icon": "🎓",
+    "script": "scripts/buscar_editais.py",
+    "prompt": "Filtrar universidade (vazio = todas):"
+  }
+]
